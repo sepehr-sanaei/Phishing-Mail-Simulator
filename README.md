@@ -9,8 +9,6 @@
 > production use without further hardening (see Architecture & Security
 > Design below).
 
-# Phishing Simulator
-
 A lightweight Django application for running authorized phishing awareness
 campaigns. Security teams can compose a campaign, send simulated phishing
 emails to a list of recipients, and track who clicks the embedded link —
@@ -33,6 +31,37 @@ surface (email + tracking link) and the reporting dashboard.
 - Click logging with timestamp + IP
 - Educational landing page shown immediately after a click
 - Campaign results dashboard (sent vs. clicked)
+
+## Screenshots
+
+**1. Campaign creation form**
+![New campaign form](screenshots/new-campaign-empty.png)
+Create a campaign by specifying a name, sender email/display name, raw HTML
+body (with a `{{tracking_link}}` placeholder), and a list of recipients.
+
+**2. Filled campaign example**
+![Filled campaign form](screenshots/new-campaign-filled.png)
+Example campaign configured with a spoofed "IT Security" sender identity
+and a simulated account-verification email.
+
+**3. Simulated email in the inbox**
+![Inbox](screenshots/inbox_screenshot_blurred.png)
+The email as delivered to a real Gmail inbox (unrelated inbox contents
+blurred for privacy).
+
+**4. Rendered email**
+![Opened email](screenshots/email_open_blurred.png)
+The HTML email as the recipient sees it when opened.
+
+**5. Awareness landing page**
+![Caught page](screenshots/caught-page.png)
+Clicking the link logs the click and immediately redirects to an
+educational page explaining the red flags the recipient missed.
+
+**6. Campaign results dashboard**
+![Results dashboard](screenshots/results-dashboard.png)
+Per-recipient tracking of send time and click status (recipient email
+redacted here for privacy).
 
 ## Architecture & Security Design
 
@@ -87,13 +116,6 @@ via `django-environ` from a `.env` file that's excluded from version
 control (see `.env.example` for the required variables). Local development
 defaults to SQLite; production points `DATABASE_URL` at PostgreSQL with no
 code changes required.
-
-## ⚠️ Responsible use
-
-This tool is intended **only** for authorized internal security awareness
-programs where recipients have consented to participate (e.g. via
-organizational policy). Using it to send unsolicited phishing emails to
-people who have not agreed to this is illegal in most jurisdictions.
 
 ## Tech stack
 Django · SQLite/PostgreSQL · SMTP (Gmail/SendGrid) · deployed on PythonAnywhere with HTTPS
