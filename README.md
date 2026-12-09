@@ -63,6 +63,33 @@ educational page explaining the red flags the recipient missed.
 Per-recipient tracking of send time and click status (recipient email
 redacted here for privacy).
 
+## Running with Docker
+
+The repo includes a `Dockerfile` and `docker-compose.yml` that run the app
+alongside [smtp4dev](https://github.com/rnwood/smtp4dev), a fake SMTP server
+that catches outgoing mail locally instead of sending it — useful for
+developing/testing campaigns without hitting a real inbox or SMTP provider.
+
+```bash
+cp .env.example .env   # fill in SECRET_KEY, etc. (a working dev .env is included)
+docker compose up --build
+```
+
+- App: http://localhost:8000
+- Caught emails (smtp4dev web UI): http://localhost:3000
+
+Inside the compose network, `docker-compose.yml` points Django's
+`EMAIL_HOST`/`EMAIL_PORT` at the `smtp4dev` service automatically, so any
+campaign email the app sends shows up in the smtp4dev inbox instead of
+going out over the real internet. To switch to real Gmail/SendGrid sending,
+edit `.env` with real credentials and run the app without Docker (or remove
+the `environment:` overrides in `docker-compose.yml`).
+
+You'll still need to create a superuser the first time:
+```bash
+docker compose exec web python manage.py createsuperuser
+```
+
 ## Architecture & Security Design
 
 ### Tracking tokens
