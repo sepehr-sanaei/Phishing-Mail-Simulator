@@ -1,5 +1,6 @@
 from email.utils import formataddr
 
+from django.shortcuts import redirect
 from django.core.mail import EmailMultiAlternatives
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse, reverse_lazy
@@ -58,11 +59,64 @@ class CampaignResultsView(DetailView):
     context_object_name = 'campaign'
 
 
+# class TrackClickView(View):
+#     def get(self, request, token):
+#         recipient = get_object_or_404(Recipient, token=token)
+#         if recipient.clicked_at is None:
+#             recipient.clicked_at = timezone.now()
+#             recipient.ip_address = request.META.get('REMOTE_ADDR')
+#             recipient.save()
+#         return render(request, 'campaigns/caught.html')
+
+
+
 class TrackClickView(View):
     def get(self, request, token):
+        print("TRACK CLICK VIEW CALLED")
+        print("TOKEN:", token)
+
         recipient = get_object_or_404(Recipient, token=token)
+
         if recipient.clicked_at is None:
             recipient.clicked_at = timezone.now()
             recipient.ip_address = request.META.get('REMOTE_ADDR')
             recipient.save()
-        return render(request, 'campaigns/caught.html')
+
+        recipient.refresh_from_db()
+
+        print("CLICKED AT:", recipient.clicked_at)
+
+        return render(
+            request,
+            'campaigns/credentials.html',
+            {'recipient': recipient}
+        )
+
+
+class TrackSubmitView(View):
+    def post(self, request, token):
+        print("TRACK SUBMIT VIEW CALLED")
+        print("TOKEN:", token)
+
+        recipient = get_object_or_404(Recipient, token=token)
+
+        if recipient.submitted_at is None:
+            recipient.submitted_at = timezone.now()
+            recipient.save()
+
+        recipient.refresh_from_db()
+
+        print("SUBMITTED AT:", recipient.submitted_at)
+
+        return redirect('caught', token=token)
+
+
+class CaughtView(View):
+    def get(self, request, token):
+        recipient = get_object_or_404(Recipient, token=token)
+
+        return render(
+            request,
+            'campaigns/caught.html',
+            {'recipient': recipient}
+        )

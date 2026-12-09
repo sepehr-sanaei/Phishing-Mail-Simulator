@@ -1,6 +1,157 @@
-<h1>New Campaign</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Send Campaign</button>
-</form>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کمپین جدید</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 20px;
+    background-color: #eef1f5;
+    font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+    color: #1a2b4a;
+  }
+  .wrapper {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  h1 {
+    background: linear-gradient(to left, #3d5a8a, #5b7aa8);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 22px 28px;
+    margin: 0 0 24px 0;
+    font-size: 20px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .field {
+    margin-bottom: 20px;
+  }
+  .field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: bold;
+    color: #2a4473;
+    margin-bottom: 6px;
+  }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d7dde8;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1a2b4a;
+    background-color: #fafbfc;
+  }
+  .field textarea {
+    resize: vertical;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: #5b7aa8;
+    background-color: #ffffff;
+  }
+  .helptext {
+    font-size: 12px;
+    color: #8a96ab;
+    margin-top: 4px;
+  }
+  .errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0 0;
+    color: #a83232;
+    font-size: 12.5px;
+  }
+  button[type="submit"] {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 12px 28px;
+    background-color: #3d5a8a;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14.5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  button[type="submit"]:hover {
+    background-color: #2a4473;
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>کمپین جدید</h1>
+    <div class="card">
+      <form method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <ul class="errorlist">
+            {% for error in form.non_field_errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        <div class="field">
+          <label for="{{ form.name.id_for_label }}">نام کمپین</label>
+          {{ form.name }}
+          {% if form.name.errors %}
+            <ul class="errorlist">{% for error in form.name.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.sender_email.id_for_label }}">ایمیل فرستنده</label>
+          {{ form.sender_email }}
+          {% if form.sender_email.errors %}
+            <ul class="errorlist">{% for error in form.sender_email.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.sender_display_name.id_for_label }}">نام نمایشی فرستنده</label>
+          {{ form.sender_display_name }}
+          {% if form.sender_display_name.errors %}
+            <ul class="errorlist">{% for error in form.sender_display_name.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.html_content.id_for_label }}">محتوای HTML ایمیل</label>
+          {{ form.html_content }}
+          <div class="helptext">از {% templatetag openvariable %}tracking_link{% templatetag closevariable %} در جایی که لینک فیشینگ باید قرار گیرد استفاده کنید</div>
+          {% if form.html_content.errors %}
+            <ul class="errorlist">{% for error in form.html_content.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.receiver_emails.id_for_label }}">ایمیل گیرندگان</label>
+          {{ form.receiver_emails }}
+          <div class="helptext">هر ایمیل را در یک خط جداگانه وارد کنید.</div>
+          {% if form.receiver_emails.errors %}
+            <ul class="errorlist">{% for error in form.receiver_emails.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+          {% endif %}
+        </div>
+
+        <button type="submit">ارسال کمپین</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

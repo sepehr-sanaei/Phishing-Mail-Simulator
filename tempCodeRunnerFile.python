@@ -1,0 +1,23 @@
+import itertools
+import string
+import hashlib
+
+CHARSET = string.digits + string.ascii_lowercase + string.ascii_uppercase
+password = "1381"
+digest = hashlib.sha256(password.encode("utf-8")).hexdigest()
+
+
+def generate(charset=CHARSET, max_length=None):
+    length = 1
+    while max_length is None or length <= max_length:
+        for combo in itertools.product(charset, repeat=length):
+            yield "".join(combo)
+        length += 1
+
+for s in generate(max_length=4):
+    s = str(s)
+    dig_s = hashlib.sha256(s.encode("utf-8")).hexdigest()
+    print("testing")
+    if dig_s == digest:
+        print(s)
+        break

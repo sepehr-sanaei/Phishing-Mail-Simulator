@@ -30,7 +30,10 @@ class Recipient(models.Model):
     sent_at = models.DateTimeField(null=True, blank=True)
     clicked_at = models.DateTimeField(null=True, blank=True)
     ip_address = models.GenericIPAddressField(null=True, blank=True)
-
+    submitted_at = models.DateTimeField(
+    null=True,
+    blank=True
+)
     def save(self, *args, **kwargs):
         if not self.token:
             self.token = secrets.token_urlsafe(32)

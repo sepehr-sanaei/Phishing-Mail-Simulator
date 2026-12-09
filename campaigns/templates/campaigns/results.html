@@ -1,11 +1,87 @@
-<h1>{{ campaign.name }}</h1>
-<table border="1" cellpadding="6">
-  <tr><th>Email</th><th>Sent</th><th>Clicked</th></tr>
-  {% for r in campaign.recipients.all %}
-  <tr>
-    <td>{{ r.email }}</td>
-    <td>{{ r.sent_at|default:"-" }}</td>
-    <td>{{ r.clicked_at|default:"No" }}</td>
-  </tr>
-  {% endfor %}
-</table>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نتایج کمپین</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 20px;
+    background-color: #eef1f5;
+    font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+    color: #1a2b4a;
+  }
+  .wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  h1 {
+    background: linear-gradient(to left, #3d5a8a, #5b7aa8);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 22px 28px;
+    margin: 0 0 24px 0;
+    font-size: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: none;
+  }
+  thead {
+    background-color: #2a4473;
+  }
+  th {
+    color: #ffffff;
+    text-align: right;
+    padding: 14px 18px;
+    font-size: 13.5px;
+    font-weight: normal;
+    border: none;
+  }
+  td {
+    padding: 13px 18px;
+    font-size: 14px;
+    border-top: 1px solid #eef1f5;
+    border-left: none;
+    border-right: none;
+  }
+  tr:hover td {
+    background-color: #f7f9fc;
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>{{ campaign.name }}</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ایمیل</th>
+          <th>زمان ارسال</th>
+          <th>زمان کلیک</th>
+          <th>زمان ارسال فرم</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for r in campaign.recipients.all %}
+        <tr>
+          <td>{{ r.email }}</td>
+          <td>{{ r.sent_at|default:"-" }}</td>
+          <td>{{ r.clicked_at|default:"خیر" }}</td>
+          <td>{{ r.submitted_at|default:"خیر" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

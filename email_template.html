@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون آگاهی‌رسانی امنیتی</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #5b7aa8;
+    font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+    color: #1a2b4a;
+  }
+  .wrapper {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+  .test-banner {
+    background-color: #ffe08a;
+    border-bottom: 3px solid #d9a400;
+    color: #5c4300;
+    padding: 16px 24px;
+    font-weight: bold;
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.8;
+  }
+  .header {
+    background: linear-gradient(to left, #3d5a8a, #5b7aa8);
+    padding: 22px 32px;
+  }
+  .header h1 {
+    color: #ffffff;
+    font-size: 18px;
+    margin: 0;
+  }
+  .content {
+    padding: 28px 32px;
+    line-height: 1.9;
+    font-size: 15px;
+  }
+  .alert-text {
+    color: #a83232;
+    font-weight: bold;
+  }
+  .btn {
+    display: inline-block;
+    margin: 20px 0;
+    padding: 12px 28px;
+    background-color: #3d5a8a;
+    color: #ffffff !important;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  .note-box {
+    background-color: #eef3fb;
+    border-right: 4px solid #5b7aa8;
+    padding: 14px 18px;
+    margin-top: 24px;
+    border-radius: 4px;
+    font-size: 13.5px;
+    color: #39507a;
+  }
+  .footer {
+    background-color: #eef1f5;
+    padding: 16px 32px;
+    font-size: 12.5px;
+    color: #5a6b85;
+    text-align: center;
+    border-top: 1px solid #dde3ee;
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <div class="header">
+      <h1>اعلان امنیتی سامانه دانشجویی</h1>
+    </div>
+
+    <div class="content">
+      <p>دانشجوی گرامی،</p>
+
+      <p class="alert-text">تلاش برای ورود به حساب شما از یک دستگاه ناشناس شناسایی شد.</p>
+
+      <p>اگر این تلاش از سوی شما نبوده، ممکن است حساب شما در معرض خطر باشد. توصیه می‌شود در اسرع وقت رمز عبور خود را تغییر دهید.</p>
+
+      <div style="text-align:center;">
+        <a href="{{tracking_link}}" class="btn">تغییر رمز عبور</a>
+      </div>
+
+      <p style="font-size:13px;color:#6a7a94;">اگر این ایمیل برای شما غیرمنتظره بود، روی لینک کلیک نکنید و با واحد امنیت فناوری اطلاعات دانشگاه تماس بگیرید.</p>
+
+      <div class="note-box">
+        <strong>یادآوری:</strong> این ایمیل در قالب یک تمرین آموزشی آگاهی‌رسانی در زمینه فیشینگ از سوی دانشگاه ارسال شده است. ایمیل‌های فیشینگ واقعی دقیقاً از همین الگو — ایجاد حس فوریت به همراه لینک تغییر رمز عبور — برای فریب کاربران استفاده می‌کنند. در صورتی‌که این یک حمله واقعی بود، کلیک بدون بررسی می‌توانست اطلاعات ورود شما را در معرض خطر قرار دهد.
+      </div>
+    </div>
+
+    <div class="footer">
+      این پیام بخشی از یک پروژه مجاز آگاهی‌رسانی امنیتی دانشگاهی است.<br>
+      در صورت وجود پرسش، با واحد امنیت فناوری اطلاعات یا استاد راهنمای درس تماس بگیرید.
+    </div>
+  </div>
+</body>
+</html>
